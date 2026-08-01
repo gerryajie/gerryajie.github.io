@@ -12,6 +12,7 @@
   --accent-dark: #8f3024;
   --ink: #142124;
   --shadow: 0 18px 50px rgba(28, 37, 39, 0.12);
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -71,7 +72,8 @@ button {
   gap: 20px;
   padding: 0 clamp(18px, 5vw, 64px);
   color: #fff;
-  transition: background 180ms ease, box-shadow 180ms ease;
+  animation: headerDrop 700ms var(--motion-ease) both;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .site-header.is-scrolled,
@@ -81,16 +83,73 @@ button {
   backdrop-filter: blur(16px);
 }
 
+.scroll-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #ffb39f);
+  transform-origin: left;
+  transition: transform 120ms linear;
+}
+
 .brand {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 
-.brand span {
-  color: var(--accent);
+.brand-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease);
+}
+
+.brand:hover .brand-mark {
+  box-shadow: 0 12px 28px rgba(200, 70, 48, 0.24);
+  transform: translateY(-1px) rotate(-2deg);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  position: absolute;
+  height: 3px;
+  content: "";
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.brand-mark::before {
+  top: 8px;
+  left: 8px;
+  width: 22px;
+}
+
+.brand-mark::after {
+  right: 8px;
+  bottom: 8px;
+  width: 18px;
+}
+
+.brand-text {
+  color: currentColor;
 }
 
 nav {
@@ -108,11 +167,13 @@ nav a {
   color: rgba(255, 255, 255, 0.82);
   font-size: 0.92rem;
   font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 nav a:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
 }
 
 .email-nav {
@@ -136,10 +197,12 @@ nav a:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
 .icon-button:hover {
   background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
 }
 
 .menu-button {
@@ -168,6 +231,7 @@ nav a:hover {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   transform: rotate(18deg);
+  animation: slowSpin 28s linear infinite;
 }
 
 .hero-section::before {
@@ -177,6 +241,7 @@ nav a:hover {
   content: "";
   background: var(--hero-image) center top / cover no-repeat;
   transform: scale(1.03);
+  animation: heroZoom 1400ms var(--motion-ease) both;
 }
 
 .hero-orbit {
@@ -185,6 +250,7 @@ nav a:hover {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   pointer-events: none;
+  animation: floatOrbit 8s ease-in-out infinite;
 }
 
 .hero-orbit-one {
@@ -199,6 +265,7 @@ nav a:hover {
   bottom: 14vh;
   width: 74px;
   height: 74px;
+  animation-delay: -3s;
 }
 
 .hero-backdrop {
@@ -211,7 +278,31 @@ nav a:hover {
 }
 
 .hero-content {
-  width: min(780px, 100%);
+  width: min(860px, 100%);
+}
+
+.hero-content > * {
+  animation: heroRise 760ms var(--motion-ease) both;
+}
+
+.hero-content > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.hero-content > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.hero-content > *:nth-child(4) {
+  animation-delay: 270ms;
+}
+
+.hero-content > *:nth-child(5) {
+  animation-delay: 360ms;
+}
+
+.hero-content > *:nth-child(6) {
+  animation-delay: 450ms;
 }
 
 .eyebrow {
@@ -225,19 +316,45 @@ nav a:hover {
 
 .hero-content h1 {
   margin: 0;
-  max-width: 760px;
+  max-width: 920px;
   color: #fff;
-  font-size: clamp(3.7rem, 11vw, 8.6rem);
-  line-height: 0.92;
+  font-size: clamp(2.7rem, 6.4vw, 5.8rem);
+  line-height: 1;
   letter-spacing: 0;
 }
 
 .hero-copy {
-  max-width: 640px;
+  max-width: 700px;
   margin: 26px 0 0;
   color: rgba(255, 255, 255, 0.84);
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.65;
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.proof-pill {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.88rem;
+  font-weight: 800;
+  backdrop-filter: blur(12px);
+}
+
+.proof-pill svg {
+  color: var(--accent);
 }
 
 .hero-actions {
@@ -323,6 +440,13 @@ nav a:hover {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(14px);
+  transition: transform 220ms var(--motion-ease), border-color 220ms ease, background 220ms ease;
+}
+
+.hero-stat:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateY(-3px);
 }
 
 .hero-stat strong {
@@ -381,6 +505,11 @@ nav a:hover {
     linear-gradient(135deg, rgba(200, 70, 48, 0.12), transparent 48%),
     var(--surface);
   box-shadow: var(--shadow);
+  transition: transform 260ms var(--motion-ease), box-shadow 260ms ease;
+}
+
+.portrait:hover {
+  transform: translateY(-4px);
 }
 
 .portrait::after {
@@ -401,6 +530,11 @@ nav a:hover {
   object-position: center bottom;
   border-radius: 6px;
   background: #fbfaf8;
+  transition: transform 420ms var(--motion-ease);
+}
+
+.portrait:hover img {
+  transform: scale(1.015);
 }
 
 .portrait-badge {
@@ -477,7 +611,8 @@ footer p {
 }
 
 .experience-section,
-.contact-section {
+.contact-section,
+.email-section {
   background: var(--surface);
 }
 
@@ -503,12 +638,12 @@ footer p {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 220ms var(--motion-ease), border-color 180ms ease, box-shadow 220ms ease;
 }
 
 .service-card:hover {
   border-color: color-mix(in srgb, var(--accent), var(--line) 55%);
-  transform: translateY(-3px);
+  transform: translateY(-5px);
 }
 
 .service-icon {
@@ -519,6 +654,12 @@ footer p {
   border-radius: 8px;
   background: var(--surface-strong);
   color: var(--accent);
+  transition: transform 220ms var(--motion-ease), background 220ms ease;
+}
+
+.service-card:hover .service-icon,
+.highlight-card:hover svg {
+  transform: translateY(-2px) scale(1.05);
 }
 
 .service-card h3 {
@@ -550,7 +691,7 @@ footer p {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: transform 220ms var(--motion-ease), box-shadow 220ms ease, border-color 180ms ease;
 }
 
 .experience-card:hover,
@@ -558,7 +699,7 @@ footer p {
 .highlight-card:hover {
   border-color: color-mix(in srgb, var(--accent), var(--line) 55%);
   box-shadow: var(--shadow);
-  transform: translateY(-3px);
+  transform: translateY(-5px);
 }
 
 .company-mark {
@@ -582,6 +723,11 @@ footer p {
   height: 100%;
   object-fit: contain;
   padding: 14px;
+  transition: transform 240ms var(--motion-ease);
+}
+
+.experience-card:hover .company-mark img {
+  transform: scale(1.04);
 }
 
 .company-mark.logo-dark img {
@@ -628,7 +774,7 @@ footer p {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 220ms var(--motion-ease), border-color 180ms ease, box-shadow 220ms ease;
 }
 
 .project-card::before {
@@ -637,6 +783,13 @@ footer p {
   height: 4px;
   content: "";
   background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent), #ffd7c9 45%));
+  transform: scaleX(0.42);
+  transform-origin: left;
+  transition: transform 260ms var(--motion-ease);
+}
+
+.project-card:hover::before {
+  transform: scaleX(1);
 }
 
 .project-card h3 {
@@ -712,11 +865,12 @@ footer p {
   background: var(--text);
   color: var(--surface);
   font-weight: 800;
-  transition: transform 180ms ease, background 180ms ease;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
 .mini-cta:hover {
   background: var(--accent);
+  box-shadow: 0 16px 34px rgba(200, 70, 48, 0.24);
   transform: translateY(-2px);
 }
 
@@ -769,12 +923,13 @@ footer p {
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 220ms var(--motion-ease), border-color 180ms ease, box-shadow 220ms ease;
 }
 
 .highlight-card svg {
   margin-bottom: 18px;
   color: var(--accent);
+  transition: transform 220ms var(--motion-ease);
 }
 
 .skill-list {
@@ -791,6 +946,129 @@ footer p {
   background: var(--surface-strong);
   color: var(--text);
   font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.skill-list span:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.email-section {
+  background:
+    linear-gradient(180deg, rgba(200, 70, 48, 0.06), transparent 45%),
+    var(--bg);
+}
+
+.email-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(22px, 4vw, 42px);
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.email-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 8px;
+  padding: clamp(24px, 4vw, 38px);
+  background:
+    linear-gradient(135deg, rgba(200, 70, 48, 0.2), transparent 45%),
+    var(--ink);
+  color: #fff;
+}
+
+.email-intro h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.06;
+}
+
+.email-intro p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.75;
+}
+
+.email-direct {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 18px;
+}
+
+.email-direct span {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.email-direct a {
+  width: fit-content;
+  color: #fff;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.email-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.email-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.email-form input,
+.email-form select,
+.email-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.email-form textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.email-form input:focus,
+.email-form select:focus,
+.email-form textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent), transparent 82%);
+}
+
+.message-field,
+.email-submit {
+  grid-column: 1 / -1;
+}
+
+.email-submit {
+  width: fit-content;
+  cursor: pointer;
 }
 
 .contact-grid {
@@ -810,6 +1088,13 @@ footer p {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
+  transition: transform 220ms var(--motion-ease), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.contact-card:hover {
+  border-color: color-mix(in srgb, var(--accent), var(--line) 55%);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
 }
 
 .contact-card svg {
@@ -887,15 +1172,196 @@ footer {
   padding: 9px 12px;
   color: rgba(255, 255, 255, 0.82);
   font-weight: 700;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .social-links a:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 .copyright {
   text-align: right;
+}
+
+.motion-ready .section-heading,
+.motion-ready .profile-grid,
+.motion-ready .service-card,
+.motion-ready .experience-card,
+.motion-ready .projects-header-row,
+.motion-ready .project-card,
+.motion-ready .freelance-strip,
+.motion-ready .highlight-card,
+.motion-ready .skill-list span,
+.motion-ready .contact-cta,
+.motion-ready .contact-card,
+.motion-ready .email-panel,
+.motion-ready .proof-pill {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 620ms var(--motion-ease), transform 620ms var(--motion-ease);
+}
+
+.motion-ready .section-heading.is-visible,
+.motion-ready .profile-grid.is-visible,
+.motion-ready .service-card.is-visible,
+.motion-ready .experience-card.is-visible,
+.motion-ready .projects-header-row.is-visible,
+.motion-ready .project-card.is-visible,
+.motion-ready .freelance-strip.is-visible,
+.motion-ready .highlight-card.is-visible,
+.motion-ready .skill-list span.is-visible,
+.motion-ready .contact-cta.is-visible,
+.motion-ready .contact-card.is-visible,
+.motion-ready .email-panel.is-visible,
+.motion-ready .proof-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready .service-card:not(.is-visible):nth-child(2),
+.motion-ready .experience-card:not(.is-visible):nth-child(2),
+.motion-ready .project-card:not(.is-visible):nth-child(2),
+.motion-ready .highlight-card:not(.is-visible):nth-child(2),
+.motion-ready .contact-card:not(.is-visible):nth-child(2),
+.motion-ready .skill-list span:not(.is-visible):nth-child(2n),
+.motion-ready .proof-pill:not(.is-visible):nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.motion-ready .service-card:not(.is-visible):nth-child(3),
+.motion-ready .experience-card:not(.is-visible):nth-child(3),
+.motion-ready .project-card:not(.is-visible):nth-child(3),
+.motion-ready .highlight-card:not(.is-visible):nth-child(3),
+.motion-ready .contact-card:not(.is-visible):nth-child(3),
+.motion-ready .skill-list span:not(.is-visible):nth-child(3n),
+.motion-ready .proof-pill:not(.is-visible):nth-child(3) {
+  transition-delay: 150ms;
+}
+
+.motion-ready .service-card:not(.is-visible):nth-child(4),
+.motion-ready .experience-card:not(.is-visible):nth-child(4),
+.motion-ready .project-card:not(.is-visible):nth-child(4),
+.motion-ready .highlight-card:not(.is-visible):nth-child(4),
+.motion-ready .skill-list span:not(.is-visible):nth-child(4n) {
+  transition-delay: 220ms;
+}
+
+.motion-ready .brand:hover .brand-mark {
+  transform: translateY(-1px) rotate(-2deg);
+}
+
+.motion-ready nav a:hover,
+.motion-ready .icon-button:hover,
+.motion-ready .social-links a:hover {
+  transform: translateY(-1px);
+}
+
+.motion-ready .primary-button:hover,
+.motion-ready .secondary-button:hover,
+.motion-ready .secondary-contact-button:hover,
+.motion-ready .ghost-button:hover,
+.motion-ready .profile-email:hover,
+.motion-ready .mini-cta:hover,
+.motion-ready .skill-list span.is-visible:hover {
+  transform: translateY(-2px);
+}
+
+.motion-ready .hero-stat:hover {
+  transform: translateY(-3px);
+}
+
+.motion-ready .portrait:hover,
+.motion-ready .contact-card.is-visible:hover {
+  transform: translateY(-4px);
+}
+
+.motion-ready .service-card.is-visible:hover,
+.motion-ready .experience-card.is-visible:hover,
+.motion-ready .project-card.is-visible:hover,
+.motion-ready .highlight-card.is-visible:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes headerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: 0.82;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes floatOrbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(378deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .motion-ready .section-heading,
+  .motion-ready .profile-grid,
+  .motion-ready .service-card,
+  .motion-ready .experience-card,
+  .motion-ready .projects-header-row,
+  .motion-ready .project-card,
+  .motion-ready .freelance-strip,
+  .motion-ready .highlight-card,
+  .motion-ready .skill-list span,
+  .motion-ready .contact-cta,
+  .motion-ready .contact-card,
+  .motion-ready .email-panel,
+  .motion-ready .proof-pill {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 980px) {
@@ -936,9 +1402,18 @@ footer {
   }
 
   .projects-header-row,
-  .freelance-strip {
+  .freelance-strip,
+  .email-panel {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .email-panel {
+    display: flex;
+  }
+
+  .email-form {
+    width: 100%;
   }
 
   .freelance-strip div {
@@ -968,6 +1443,14 @@ footer {
 
   .brand {
     font-size: 0.96rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 0.78rem;
   }
 
   nav {
@@ -982,6 +1465,11 @@ footer {
   .hero-section {
     min-height: 88vh;
     padding: 96px 20px 54px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.45rem, 13vw, 4.1rem);
+    line-height: 1.02;
   }
 
   .hero-backdrop {
@@ -1009,12 +1497,17 @@ footer {
   .highlight-grid,
   .service-grid,
   .project-grid,
-  .contact-grid {
+  .contact-grid,
+  .email-form {
     grid-template-columns: 1fr;
   }
 
   .contact-actions {
     flex-direction: column;
+  }
+
+  .email-submit {
+    width: 100%;
   }
 
   .mini-cta {

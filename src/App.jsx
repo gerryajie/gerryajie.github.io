@@ -13,6 +13,8 @@ import {
   Moon,
   Phone,
   RefreshCcw,
+  Send,
+  ShieldCheck,
   Sun,
   UsersRound,
   X,
@@ -39,6 +41,7 @@ const navItems = [
 
 const emailHref =
   "mailto:gerryajie@gmail.com?subject=Portfolio%20Inquiry%20-%20Gerry%20Ajie%20Pratama";
+const emailPageHref = "#email";
 
 const highlights = [
   {
@@ -234,13 +237,41 @@ const heroStats = [
   { value: "10+", label: "Feature enhancements" },
 ];
 
+const heroProofs = [
+  { icon: ShieldCheck, text: "Enterprise systems" },
+  { icon: DatabaseZap, text: "Data-heavy workflows" },
+  { icon: UsersRound, text: "Team leadership" },
+];
+
+function BrandMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      GA
+    </span>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [emailForm, setEmailForm] = useState({
+    name: "",
+    email: "",
+    projectType: "API & microservice development",
+    timeline: "",
+    message: "",
+  });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 80);
+    const handleScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+      setScrolled(window.scrollY > 80);
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -250,13 +281,83 @@ export default function App() {
     document.body.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll(
+      [
+        ".section-heading",
+        ".profile-grid",
+        ".service-card",
+        ".experience-card",
+        ".projects-header-row",
+        ".project-card",
+        ".freelance-strip",
+        ".highlight-card",
+        ".skill-list span",
+        ".contact-cta",
+        ".contact-card",
+        ".email-panel",
+        ".proof-pill",
+      ].join(",")
+    );
+
+    document.body.classList.add("motion-ready");
+
+    if (!("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return () => document.body.classList.remove("motion-ready");
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => {
+      observer.disconnect();
+      document.body.classList.remove("motion-ready");
+    };
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
+  const updateEmailForm = (field, value) => {
+    setEmailForm((current) => ({ ...current, [field]: value }));
+  };
+
+  const handleEmailSubmit = (event) => {
+    event.preventDefault();
+
+    const body = [
+      `Name: ${emailForm.name}`,
+      `Reply email: ${emailForm.email}`,
+      `Project type: ${emailForm.projectType}`,
+      `Timeline: ${emailForm.timeline || "Not specified"}`,
+      "",
+      "Project brief:",
+      emailForm.message,
+    ].join("\n");
+
+    const mailtoUrl = `mailto:gerryajie@gmail.com?subject=${encodeURIComponent(
+      `Portfolio Inquiry - ${emailForm.projectType}`
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+  };
 
   return (
     <>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#home" onClick={closeMenu}>
-          <span>G</span>erry <span>A</span>jie <span>P</span>ratama
+          <BrandMark />
+          <span className="brand-text">Gerry Ajie Pratama</span>
         </a>
 
         <nav className={menuOpen ? "is-open" : ""} aria-label="Primary navigation">
@@ -265,7 +366,7 @@ export default function App() {
               {item.label}
             </a>
           ))}
-          <a className="email-nav" href={emailHref} onClick={closeMenu}>
+          <a className="email-nav" href={emailPageHref} onClick={closeMenu}>
             <Mail size={16} />
             Email Me
           </a>
@@ -291,6 +392,11 @@ export default function App() {
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
+        <span
+          className="scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress / 100})` }}
+          aria-hidden="true"
+        />
       </header>
 
       <main>
@@ -305,8 +411,16 @@ export default function App() {
               I help teams turn messy workflows into reliable web systems using
               React, Node.js, Python, PostgreSQL, Oracle, and automation pipelines.
             </p>
+            <div className="hero-proof" aria-label="Professional focus areas">
+              {heroProofs.map(({ icon: Icon, text }) => (
+                <span className="proof-pill" key={text}>
+                  <Icon size={16} />
+                  {text}
+                </span>
+              ))}
+            </div>
             <div className="hero-actions">
-              <a className="primary-button" href={emailHref}>
+              <a className="primary-button" href={emailPageHref}>
                 <Mail size={19} />
                 Hire Me
               </a>
@@ -358,7 +472,7 @@ export default function App() {
               <div className="quote">
                 Bahasa Indonesia: Native / Fluent. English: Professional Working Proficiency.
               </div>
-              <a className="profile-email" href={emailHref}>
+              <a className="profile-email" href={emailPageHref}>
                 <Mail size={18} />
                 Email Me
               </a>
@@ -416,7 +530,7 @@ export default function App() {
               <p className="eyebrow">Selected Work</p>
               <h2>Enterprise experience, freelance-ready delivery.</h2>
             </div>
-            <a className="mini-cta" href={emailHref}>
+            <a className="mini-cta" href={emailPageHref}>
               <Mail size={18} />
               Discuss a Project
             </a>
@@ -472,6 +586,84 @@ export default function App() {
           </div>
         </section>
 
+        <section id="email" className="section email-section">
+          <div className="section-heading">
+            <p className="eyebrow">Email Me</p>
+            <h2>Tell me what you want to build, and I will respond with the cleanest next step.</h2>
+          </div>
+          <div className="email-panel">
+            <div className="email-intro">
+              <h3>Project Inquiry</h3>
+              <p>
+                Share the workflow, current stack, users, and target timeline. This form
+                prepares an email so the conversation starts with useful context.
+              </p>
+              <div className="email-direct">
+                <span>Direct email</span>
+                <a href="mailto:gerryajie@gmail.com">gerryajie@gmail.com</a>
+              </div>
+            </div>
+            <form className="email-form" onSubmit={handleEmailSubmit}>
+              <label>
+                Name
+                <input
+                  type="text"
+                  value={emailForm.name}
+                  onChange={(event) => updateEmailForm("name", event.target.value)}
+                  placeholder="Your name"
+                  required
+                />
+              </label>
+              <label>
+                Reply Email
+                <input
+                  type="email"
+                  value={emailForm.email}
+                  onChange={(event) => updateEmailForm("email", event.target.value)}
+                  placeholder="you@company.com"
+                  required
+                />
+              </label>
+              <label>
+                Project Type
+                <select
+                  value={emailForm.projectType}
+                  onChange={(event) => updateEmailForm("projectType", event.target.value)}
+                >
+                  {freelanceOffers.map((offer) => (
+                    <option key={offer} value={offer}>
+                      {offer}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Timeline
+                <input
+                  type="text"
+                  value={emailForm.timeline}
+                  onChange={(event) => updateEmailForm("timeline", event.target.value)}
+                  placeholder="Example: 2-4 weeks"
+                />
+              </label>
+              <label className="message-field">
+                Brief
+                <textarea
+                  value={emailForm.message}
+                  onChange={(event) => updateEmailForm("message", event.target.value)}
+                  placeholder="Describe the problem, users, current tools, and expected output."
+                  rows="7"
+                  required
+                />
+              </label>
+              <button className="primary-button email-submit" type="submit">
+                <Send size={18} />
+                Prepare Email
+              </button>
+            </form>
+          </div>
+        </section>
+
         <section id="contact" className="section contact-section">
           <div className="contact-cta">
             <p className="eyebrow">Start a Project</p>
@@ -481,7 +673,7 @@ export default function App() {
               technical stack. I will respond with the cleanest next step.
             </p>
             <div className="contact-actions">
-              <a className="primary-button" href={emailHref}>
+              <a className="primary-button" href={emailPageHref}>
                 <Mail size={20} />
                 Email Me
               </a>
@@ -507,7 +699,8 @@ export default function App() {
       <footer>
         <div>
           <a className="brand" href="#home">
-            <span>G</span>erry <span>A</span>jie <span>P</span>ratama
+            <BrandMark />
+            <span className="brand-text">Gerry Ajie Pratama</span>
           </a>
           <p>Portfolio</p>
         </div>

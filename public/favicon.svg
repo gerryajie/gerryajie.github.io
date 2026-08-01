@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gerry Ajie logo">
+  <rect width="64" height="64" rx="14" fill="#142124"/>
+  <path d="M13 18h20v8H23v12h10v8H13V18Z" fill="#f7f4ee"/>
+  <path d="M38 18h9l10 28h-9l-1.5-5h-9L36 46h-8l10-28Zm1.6 16h4.8L42 26l-2.4 8Z" fill="#ff715b"/>
+  <path d="M13 14h38" stroke="#c84630" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 50h25" stroke="#c84630" stroke-width="4" stroke-linecap="round"/>
+</svg>

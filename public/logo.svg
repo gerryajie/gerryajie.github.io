@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" role="img" aria-label="Gerry Ajie Pratama logo">
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#142124"/>
+  <path d="M24 28h28v11H37v18h15v11H24V28Z" fill="#f7f4ee"/>
+  <path d="M58 28h12l14 40H72l-2-7h-12l-2 7H44l14-40Zm2 23h8l-4-13-4 13Z" fill="#ff715b"/>
+  <path d="M22 21h52" stroke="#c84630" stroke-width="6" stroke-linecap="round"/>
+  <path d="M42 75h33" stroke="#c84630" stroke-width="6" stroke-linecap="round"/>
+  <text x="112" y="44" fill="#142124" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="0">Gerry Ajie</text>
+  <text x="112" y="70" fill="#63706f" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">TECH LEAD</text>
+</svg>
