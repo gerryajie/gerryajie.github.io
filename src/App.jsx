@@ -5,6 +5,7 @@ import {
   Code2,
   DatabaseZap,
   Download,
+  FileUp,
   GraduationCap,
   LayoutDashboard,
   Mail,
@@ -28,6 +29,8 @@ import lyridLogo from "../img/company/lyrid.svg";
 import profilePhoto from "../img/img-2.jpg";
 import sjmLogo from "../img/sjm.png";
 import telkomsigmaLogo from "../img/company/telkomsigma.png";
+
+const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT || "";
 
 const navItems = [
   { href: "#home", label: "Home" },
@@ -262,6 +265,11 @@ export default function App() {
     projectType: "API & microservice development",
     timeline: "",
     message: "",
+    attachments: [],
+  });
+  const [emailStatus, setEmailStatus] = useState({
+    type: "idle",
+    message: "",
   });
 
   useEffect(() => {
@@ -330,26 +338,122 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false);
   const updateEmailForm = (field, value) => {
     setEmailForm((current) => ({ ...current, [field]: value }));
+    if (emailStatus.type !== "idle") {
+      setEmailStatus({ type: "idle", message: "" });
+    }
+  };
+  const updateAttachments = (files) => {
+    setEmailForm((current) => ({ ...current, attachments: Array.from(files) }));
+    if (emailStatus.type !== "idle") {
+      setEmailStatus({ type: "idle", message: "" });
+    }
   };
 
-  const handleEmailSubmit = (event) => {
+  const handleEmailSubmit = async (event) => {
     event.preventDefault();
+    const formElement = event.currentTarget;
 
-    const body = [
-      `Name: ${emailForm.name}`,
-      `Reply email: ${emailForm.email}`,
-      `Project type: ${emailForm.projectType}`,
-      `Timeline: ${emailForm.timeline || "Not specified"}`,
-      "",
-      "Project brief:",
-      emailForm.message,
-    ].join("\n");
+    if (!formspreeEndpoint || formspreeEndpoint.includes("YOUR_FORM_ID")) {
+      setEmailStatus({
+        type: "error",
+        message: "Formspree endpoint belum dikonfigurasi. Isi VITE_FORMSPREE_ENDPOINT di .env.local.",
+      });
+      return;
+    }
 
-    const mailtoUrl = `mailto:gerryajie@gmail.com?subject=${encodeURIComponent(
-      `Portfolio Inquiry - ${emailForm.projectType}`
-    )}&body=${encodeURIComponent(body)}`;
+    const buildTextPayload = (includeAttachmentNote = false) => {
+      const payload = new URLSearchParams();
+      payload.append("name", emailForm.name);
+      payload.append("email", emailForm.email);
+      payload.append("_replyto", emailForm.email);
+      payload.append("_subject", `Portfolio Inquiry - ${emailForm.projectType}`);
+      payload.append("projectType", emailForm.projectType);
+      payload.append("timeline", emailForm.timeline || "Not specified");
+      payload.append("message", emailForm.message);
 
-    window.location.href = mailtoUrl;
+      if (includeAttachmentNote && emailForm.attachments.length) {
+        payload.append(
+          "attachmentNote",
+          `Files selected but not uploaded by Formspree plan: ${emailForm.attachments
+            .map((file) => file.name)
+            .join(", ")}`
+        );
+      }
+
+      return payload;
+    };
+
+    const formData = new FormData();
+    formData.append("name", emailForm.name);
+    formData.append("email", emailForm.email);
+    formData.append("_replyto", emailForm.email);
+    formData.append("_subject", `Portfolio Inquiry - ${emailForm.projectType}`);
+    formData.append("projectType", emailForm.projectType);
+    formData.append("timeline", emailForm.timeline || "Not specified");
+    formData.append("message", emailForm.message);
+    emailForm.attachments.forEach((file) => {
+      formData.append("attachments", file);
+    });
+
+    setEmailStatus({ type: "submitting", message: "Sending your inquiry..." });
+
+    try {
+      const submitToFormspree = async (payload) => {
+        const response = await fetch(formspreeEndpoint, {
+        method: "POST",
+        body: payload,
+        headers: {
+          Accept: "application/json",
+        },
+        });
+        let data = null;
+
+        try {
+          data = await response.json();
+        } catch (jsonError) {
+          data = null;
+        }
+
+        return { response, data };
+      };
+
+      let { response, data } = emailForm.attachments.length
+        ? await submitToFormspree(formData)
+        : await submitToFormspree(buildTextPayload());
+
+      if (!response.ok && emailForm.attachments.length) {
+        ({ response, data } = await submitToFormspree(buildTextPayload(true)));
+      }
+
+      if (!response.ok) {
+        const formspreeMessage =
+          data?.errors?.map((error) => error.message).filter(Boolean).join(" ") ||
+          data?.error ||
+          "Formspree rejected the submission.";
+        throw new Error(formspreeMessage);
+      }
+
+      setEmailForm({
+        name: "",
+        email: "",
+        projectType: "API & microservice development",
+        timeline: "",
+        message: "",
+        attachments: [],
+      });
+      formElement.reset();
+      setEmailStatus({
+        type: "success",
+        message: emailForm.attachments.length
+          ? "Inquiry sent. File names were included; I will reply if I need the attachments."
+          : "Inquiry sent. I will reply to your email with the next step.",
+      });
+    } catch (error) {
+      setEmailStatus({
+        type: "error",
+        message: `Submission failed. ${error.message || "Please try again or use the direct email link."}`,
+      });
+    }
   };
 
   return (
@@ -656,9 +760,45 @@ export default function App() {
                   required
                 />
               </label>
-              <button className="primary-button email-submit" type="submit">
+              <label className="attachment-field">
+                Attachment or Photo
+                <span className="file-upload">
+                  <FileUp size={18} />
+                  <span>
+                    {emailForm.attachments.length
+                      ? `${emailForm.attachments.length} file selected`
+                      : "Choose files or photos"}
+                  </span>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt"
+                    onChange={(event) => updateAttachments(event.target.files)}
+                  />
+                </span>
+                {emailForm.attachments.length > 0 ? (
+                  <span className="file-list">
+                    {emailForm.attachments.map((file) => (
+                      <span key={`${file.name}-${file.size}`}>{file.name}</span>
+                    ))}
+                  </span>
+                ) : null}
+                <span className="field-note">
+                  Upload works on supported Formspree plans. If upload is unavailable, the inquiry still sends with file names included.
+                </span>
+              </label>
+              {emailStatus.message ? (
+                <p className={`form-status ${emailStatus.type}`} role="status">
+                  {emailStatus.message}
+                </p>
+              ) : null}
+              <button
+                className="primary-button email-submit"
+                type="submit"
+                disabled={emailStatus.type === "submitting"}
+              >
                 <Send size={18} />
-                Prepare Email
+                {emailStatus.type === "submitting" ? "Sending..." : "Send Inquiry"}
               </button>
             </form>
           </div>

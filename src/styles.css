@@ -1062,13 +1062,107 @@ footer p {
 }
 
 .message-field,
+.attachment-field,
 .email-submit {
   grid-column: 1 / -1;
+}
+
+.file-upload {
+  position: relative;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px dashed color-mix(in srgb, var(--accent), var(--line) 55%);
+  border-radius: 8px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--surface-strong), transparent 24%);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.file-upload:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent), transparent 92%);
+  transform: translateY(-1px);
+}
+
+.file-upload svg {
+  color: var(--accent);
+}
+
+.file-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-list span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.field-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.form-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.form-status.success {
+  border-color: color-mix(in srgb, #248a4b, var(--line) 35%);
+  background: color-mix(in srgb, #248a4b, transparent 90%);
+  color: #1f7a42;
+}
+
+.form-status.error {
+  border-color: color-mix(in srgb, var(--accent), var(--line) 30%);
+  background: color-mix(in srgb, var(--accent), transparent 90%);
+  color: var(--accent-dark);
+}
+
+.form-status.submitting {
+  border-color: var(--line);
+  background: var(--surface-strong);
+  color: var(--muted);
 }
 
 .email-submit {
   width: fit-content;
   cursor: pointer;
+}
+
+.email-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
 }
 
 .contact-grid {
