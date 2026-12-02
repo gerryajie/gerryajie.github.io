@@ -1,9 +1,0 @@
-name: ping
-on:
-  push:
-    branches: [main]
-jobs:
-  t:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo hi
