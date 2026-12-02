@@ -6,7 +6,7 @@
 <title>Gerry Ajie Pratama — Tech Lead & Fullstack Engineer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300E5FF' stroke='%230A0A0A' stroke-width='4'/%3E%3Cpath d='M22 18h16c4 0 7 1 9 3.5s3 5.5 3 9-1.5 7-4 9.5-6 3.5-10 3.5H22V18Zm5 7v18h9c3 0 5-.8 6.5-2.5s2-3.8 2-6.5-.7-5-2-6.5-3.5-2.5-6.5-2.5H27Z' fill='%230A0A0A'/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2300E5FF' stroke='%230A0A0A' stroke-width='10'/%3E%3Cpath d='M65 54h42c10 0 18 3 24 9s9 14 9 24-3.5 19-10 25-16 9-26 9H65V54Zm13 18v42h25c8 0 14-2 18-6s6-10 6-18-2-14-6-18-10-6-18-6H78Z' fill='%230A0A0A'/%3E%3C/svg%3E">
-<meta name="description" content="Gerry Ajie Pratama — Tech Lead & Fullstack Engineer. I build APIs, dashboards, and internal tools that teams can trust.">
+<meta name="description" content="Gerry Ajie Pratama — Tech Lead & Fullstack Engineer. I turn complex business workflows into systems teams can trust.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1331,6 +1331,37 @@ section {
   word-break: break-all;
 }
 
+
+/* ── Final CTA ───────────────────────────────────────── */
+.final-cta {
+  background: var(--accent);
+  border-top: 3px solid var(--border);
+  border-bottom: 3px solid var(--border);
+  color: #0A0A0A;
+}
+.final-cta-inner {
+  min-height: 300px;
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.final-cta .section-label { color: #0A0A0A; }
+.final-cta h2 {
+  max-width: 760px;
+  font-size: clamp(34px, 5vw, 72px);
+  line-height: .95;
+  letter-spacing: -.045em;
+  margin: var(--space-3) 0 var(--space-3);
+}
+.final-cta p { max-width: 540px; font-size: 17px; line-height: 1.6; font-weight: 500; }
+.final-cta .btn { flex: 0 0 auto; }
+@media (max-width: 767px) {
+  .final-cta-inner { align-items: flex-start; flex-direction: column; }
+}
+
 /* ── Footer ─────────────────────────────────────────── */
 @media (min-width: 1024px) {
   .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
@@ -1662,8 +1693,8 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       <div>
         <p class="hero-role" data-i18n="role">Tech Lead &amp; Fullstack Engineer</p>
         <h1 class="hero-name">Gerry Ajie<br>Pratama<span class="dot">.</span></h1>
-        <p class="hero-oneliner" data-i18n="oneliner">I build APIs, dashboards, and internal tools that teams can trust.</p>
-        <p class="hero-sub" data-i18n="sub">I help teams turn messy workflows into reliable web systems using React, Node.js, Python, PostgreSQL, Oracle, and automation pipelines.</p>
+        <p class="hero-oneliner" data-i18n="oneliner">I turn complex business workflows into systems teams can trust.</p>
+        <p class="hero-sub" data-i18n="sub">I design and ship reliable web platforms — from API architecture and data pipelines to dashboards used in daily operations.</p>
 
         <div class="hero-tags" aria-label="Expertise tags">
           <span class="tag" data-i18n="tag1">Enterprise systems</span>
@@ -1699,7 +1730,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       </div>
 
       <div class="hero-photo reveal">
-        <img src="gerryajie.github.io/img/img-2.jpg" alt="Gerry Ajie Pratama" loading="lazy">
+        <img src="img/img-2.jpg" alt="Gerry Ajie Pratama" loading="lazy">
       </div>
 
       <div class="stats reveal" aria-label="Career stats">
@@ -1769,8 +1800,9 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <section id="services" aria-labelledby="services-heading">
   <div class="container">
     <span class="section-label reveal" data-i18n="lbl_services">Services</span>
-    <h2 id="services-heading" class="section-title reveal" data-i18n="title_services">What I build</h2>
+    <h2 id="services-heading" class="section-title reveal" data-i18n="title_services">What I Build</h2>
     <div class="section-rule reveal"></div>
+    <p class="section-intro reveal" data-i18n="intro_services">From APIs and dashboards to migrations and legacy refactors — practical, production-grade engineering for complex internal workflows.</p>
 
     <div class="services-grid">
       <div class="service-card reveal">
@@ -1898,12 +1930,13 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   <div class="career-container">
     <div class="container">
     <span class="section-label reveal" data-i18n="lbl_career">Experience</span>
-    <h2 id="career-heading" class="section-title reveal" data-i18n="title_career">Career journey</h2>
+    <h2 id="career-heading" class="section-title reveal" data-i18n="title_career">Career Journey</h2>
     <div class="section-rule reveal"></div>
+    <p class="section-intro reveal" data-i18n="intro_career">Two decades of engineering, operations, and credit management — the last 15 focused on software delivery at scale.</p>
 
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr1_period">Jan 2025 - Present</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr1_period">Jan 2025 - Present</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr1_role">Tech Lead - SCMT Application</div>
           <div class="timeline-company">Telkomsigma</div>
@@ -1911,7 +1944,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr2_period">Oct 2022 - Dec 2024</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr2_period">Oct 2022 - Dec 2024</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr2_role">Software Engineer - PRM &amp; Digital Platforms</div>
           <div class="timeline-company">Telkomsigma</div>
@@ -1919,7 +1952,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/lyrid.svg" alt="Lyrid" loading="lazy"></div><span class="timeline-period" data-i18n="cr3_period">Mar 2022 - Sep 2022</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/lyrid.svg" alt="Lyrid" loading="lazy"></div><span class="timeline-period" data-i18n="cr3_period">Mar 2022 - Sep 2022</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr3_role">Backend Developer</div>
           <div class="timeline-company">Lyrid</div>
@@ -1935,7 +1968,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/sjm.png" alt="PT. Sulung Jaya Mandiri" loading="lazy"></div><span class="timeline-period" data-i18n="cr5_period">Jun 2016 - Jun 2021</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="img/sjm.png" alt="PT. Sulung Jaya Mandiri" loading="lazy"></div><span class="timeline-period" data-i18n="cr5_period">Jun 2016 - Jun 2021</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr5_role">Operational Manager</div>
           <div class="timeline-company">PT. Sulung Jaya Mandiri</div>
@@ -1943,7 +1976,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/danamon.png" alt="Bank Danamon" loading="lazy"></div><span class="timeline-period" data-i18n="cr6_period">Jun 2014 - May 2016</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="img/danamon.png" alt="Bank Danamon" loading="lazy"></div><span class="timeline-period" data-i18n="cr6_period">Jun 2014 - May 2016</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr6_role">Credit Officer</div>
           <div class="timeline-company">PT. Bank Danamon Indonesia</div>
@@ -1951,7 +1984,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/citibank.png" alt="Citibank" loading="lazy"></div><span class="timeline-period" data-i18n="cr7_period">Jun 2009 - May 2014</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="img/citibank.png" alt="Citibank" loading="lazy"></div><span class="timeline-period" data-i18n="cr7_period">Jun 2009 - May 2014</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr7_role">Credit Management Officer</div>
           <div class="timeline-company">Citibank</div>
@@ -1988,7 +2021,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
         <div>
           <span class="contact-label" data-i18n="c_wa">WhatsApp</span>
-          <span class="contact-value">+62 895 1997 5297</span>
+          <span class="contact-value">+62 851 1775 1686</span>
         </div>
       </a>
 
@@ -2016,6 +2049,18 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 </section>
 
 <!-- ── FOOTER ────────────────────────────────────────── -->
+<!-- ── FINAL CTA ─────────────────────────────────────── -->
+<section class="final-cta" aria-label="Call to action">
+  <div class="container final-cta-inner">
+    <div>
+      <span class="section-label">NEXT BUILD</span>
+      <h2>Have a complex system to make reliable?</h2>
+      <p>Let’s turn the hard parts into a clear, maintainable path forward.</p>
+    </div>
+    <a href="#contact" class="btn btn-accent">Start a conversation <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -2073,8 +2118,8 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   const DICT = {
     en: {
       role: 'Tech Lead &amp; Fullstack Engineer',
-      oneliner: 'I build APIs, dashboards, and internal tools that teams can trust.',
-      sub: 'I help teams turn messy workflows into reliable web systems using React, Node.js, Python, PostgreSQL, Oracle, and automation pipelines.',
+      oneliner: 'I turn complex business workflows into systems teams can trust.',
+      sub: 'I design and ship reliable web platforms — from API architecture and data pipelines to dashboards used in daily operations.',
       tag1: 'Enterprise systems', tag2: 'Data-heavy workflows', tag3: 'Team leadership',
       stat1: 'Years engineering', stat2: 'Telkom platforms', stat3: 'Feature enhancements',
       lbl_about: 'About', title_about: 'What I Do',
