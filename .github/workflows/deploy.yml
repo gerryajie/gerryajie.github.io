@@ -22,19 +22,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        env:
-          VITE_FORMSPREE_ENDPOINT: https://formspree.io/f/mgogjoeq
-        run: npm run build
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp -R img _site/img
+          cp -R public/. _site/
+          cp "New CV juni 2026.pdf" _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -42,7 +36,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     environment:
