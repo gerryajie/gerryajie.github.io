@@ -336,6 +336,14 @@ section {
   margin-bottom: var(--space-6);
 }
 
+
+.section-intro {
+  max-width: 640px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: var(--space-6);
+}
 .section-rule {
   height: 3px;
   background: var(--ink);
@@ -1324,55 +1332,130 @@ section {
 }
 
 /* ── Footer ─────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+.hero-left { padding-right: 32px; }
+.hero-right { padding-left: 32px; }
+@media (max-width: 1023px) {
+  .hero-left, .hero-right { padding: 0; }
+}
+
 footer {
   background: var(--ink);
   color: var(--bg);
-  padding: var(--space-8) 0;
+  padding: clamp(56px, 7vw, 96px) 0;
   border-top: 3px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,.7));
+  pointer-events: none;
+}
+
+html[data-theme="dark"] footer {
+  background: #07090B;
+  color: var(--ink);
+  border-top-color: var(--border);
+}
+
+html[data-theme="dark"] footer::before {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,.04) 1px, transparent 1px);
 }
 
 .footer-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: var(--space-7);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-8);
   }
 }
 
 .footer-brand {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 20px;
-  margin-bottom: var(--space-3);
+  font-size: clamp(30px, 4.5vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
 }
 
 .footer-brand span { color: var(--accent); }
 
 .footer-tagline {
-  font-size: 14px;
-  color: #888;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #B8BCC4;
+  max-width: 560px;
+}
+
+html[data-theme="dark"] .footer-tagline { color: #A7AFBB; }
+
+.footer-contact {
+  border: 3px solid rgba(255,255,255,.14);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  background: rgba(255,255,255,.03);
+}
+
+html[data-theme="dark"] .footer-contact {
+  border-color: var(--border);
+  background: var(--surface);
 }
 
 .footer-contact p {
   font-size: 14px;
-  margin-bottom: var(--space-2);
-  color: #ccc;
+  margin-bottom: var(--space-3);
+  color: #CDD1D8;
 }
+
+html[data-theme="dark"] .footer-contact p {
+  color: #CDD1D8;
+}
+
+.footer-contact strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+  color: #8A9099;
+}
+
+html[data-theme="dark"] .footer-contact strong { color: #8A9099; }
 
 .footer-contact a {
   color: var(--accent);
   font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .footer-bottom {
-  margin-top: var(--space-6);
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(48px, 6vw, 72px);
   padding-top: var(--space-5);
-  border-top: 2px solid #333;
+  border-top: 2px solid rgba(255,255,255,.12);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1380,17 +1463,26 @@ footer {
   gap: var(--space-3);
 }
 
+html[data-theme="dark"] .footer-bottom {
+  border-top-color: var(--border);
+}
+
 .footer-credit {
   font-size: 13px;
-  color: #888;
+  color: #8A9099;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  letter-spacing: .02em;
 }
 
 .footer-location {
   font-size: 13px;
-  color: #888;
+  color: #8A9099;
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
 }
 
 /* ── Scroll reveal ──────────────────────────────────── */
@@ -1580,14 +1672,14 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
 
         <div class="hero-cta">
-          <a href="https://gerryajie.github.io/assets/New%20CV%20juni%202026-BXRDqVgx.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
-            <span data-i18n="cv">Download CV</span>
-          </a>
-          <a href="#contact" class="btn btn-accent">
-            <span data-i18n="get_in_touch">Get in Touch</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7m0 0h-8m8 0v8"/></svg>
-          </a>
+        <a href="New CV juni 2026.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
+          <span data-i18n="cv">Download CV</span>
+        </a>
+        <a href="#contact" class="btn btn-accent">
+          <span data-i18n="get_in_touch">Get in Touch</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7m0 0h-8m8 0v8"/></svg>
+        </a>
         </div>
       </div>
 
@@ -1607,7 +1699,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       </div>
 
       <div class="hero-photo reveal">
-        <img src="img/img-2.jpg" alt="Gerry Ajie Pratama" loading="lazy">
+        <img src="gerryajie.github.io/img/img-2.jpg" alt="Gerry Ajie Pratama" loading="lazy">
       </div>
 
       <div class="stats reveal" aria-label="Career stats">
@@ -1659,8 +1751,9 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <section id="about" aria-labelledby="about-heading">
   <div class="container">
     <span class="section-label reveal" data-i18n="lbl_about">About</span>
-    <h2 id="about-heading" class="section-title reveal" data-i18n="title_about">What I do</h2>
+    <h2 id="about-heading" class="section-title reveal" data-i18n="title_about">What I Do</h2>
     <div class="section-rule reveal"></div>
+    <p class="section-intro reveal" data-i18n="intro_about">The short version: I build the systems that keep large organizations running, and I stay close to the details that make them reliable.</p>
 
     <div class="about-grid">
       <div class="about-card reveal">
@@ -1708,8 +1801,9 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <section id="projects" aria-labelledby="projects-heading">
   <div class="container">
     <span class="section-label reveal" data-i18n="lbl_projects">Projects</span>
-    <h2 id="projects-heading" class="section-title reveal" data-i18n="title_projects">Selected work</h2>
+    <h2 id="projects-heading" class="section-title reveal" data-i18n="title_projects">Selected Work</h2>
     <div class="section-rule reveal"></div>
+    <p class="section-intro reveal" data-i18n="intro_projects">A few representative platforms I have shaped from architecture to release.</p>
 
     <div class="projects-grid">
       <!-- SCMT -->
@@ -1809,7 +1903,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr1_period">Jan 2025 - Present</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr1_period">Jan 2025 - Present</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr1_role">Tech Lead - SCMT Application</div>
           <div class="timeline-company">Telkomsigma</div>
@@ -1817,7 +1911,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr2_period">Oct 2022 - Dec 2024</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/telkomsigma.png" alt="Telkomsigma" loading="lazy"></div><span class="timeline-period" data-i18n="cr2_period">Oct 2022 - Dec 2024</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr2_role">Software Engineer - PRM &amp; Digital Platforms</div>
           <div class="timeline-company">Telkomsigma</div>
@@ -1825,7 +1919,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo dark"><img src="img/company/lyrid.svg" alt="Lyrid" loading="lazy"></div><span class="timeline-period" data-i18n="cr3_period">Mar 2022 - Sep 2022</span></div>
+        <div class="tl-meta"><div class="company-logo dark"><img src="gerryajie.github.io/img/company/lyrid.svg" alt="Lyrid" loading="lazy"></div><span class="timeline-period" data-i18n="cr3_period">Mar 2022 - Sep 2022</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr3_role">Backend Developer</div>
           <div class="timeline-company">Lyrid</div>
@@ -1841,7 +1935,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="img/sjm.png" alt="PT. Sulung Jaya Mandiri" loading="lazy"></div><span class="timeline-period" data-i18n="cr5_period">Jun 2016 - Jun 2021</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/sjm.png" alt="PT. Sulung Jaya Mandiri" loading="lazy"></div><span class="timeline-period" data-i18n="cr5_period">Jun 2016 - Jun 2021</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr5_role">Operational Manager</div>
           <div class="timeline-company">PT. Sulung Jaya Mandiri</div>
@@ -1849,7 +1943,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="img/danamon.png" alt="Bank Danamon" loading="lazy"></div><span class="timeline-period" data-i18n="cr6_period">Jun 2014 - May 2016</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/danamon.png" alt="Bank Danamon" loading="lazy"></div><span class="timeline-period" data-i18n="cr6_period">Jun 2014 - May 2016</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr6_role">Credit Officer</div>
           <div class="timeline-company">PT. Bank Danamon Indonesia</div>
@@ -1857,7 +1951,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
       <div class="timeline-item reveal">
-        <div class="tl-meta"><div class="company-logo"><img src="img/citibank.png" alt="Citibank" loading="lazy"></div><span class="timeline-period" data-i18n="cr7_period">Jun 2009 - May 2014</span></div>
+        <div class="tl-meta"><div class="company-logo"><img src="gerryajie.github.io/img/citibank.png" alt="Citibank" loading="lazy"></div><span class="timeline-period" data-i18n="cr7_period">Jun 2009 - May 2014</span></div>
         <div>
           <div class="timeline-role" data-i18n="cr7_role">Credit Management Officer</div>
           <div class="timeline-company">Citibank</div>
@@ -1873,8 +1967,9 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <section id="contact" aria-labelledby="contact-heading">
   <div class="container">
     <span class="section-label reveal" data-i18n="lbl_contact">Contact</span>
-    <h2 id="contact-heading" class="section-title reveal" data-i18n="title_contact">Let's talk</h2>
+    <h2 id="contact-heading" class="section-title reveal" data-i18n="title_contact">Let's Talk</h2>
     <div class="section-rule reveal"></div>
+    <p class="section-intro reveal">If you want to build something durable, I’m available for technical leadership, architecture reviews, or hands-on delivery.</p>
 
     <div class="contact-grid">
       <a href="mailto:gerryajie@gmail.com" class="contact-item reveal">
@@ -1924,15 +2019,24 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand">
-        Gerry Ajie<span>.</span> Pratama
+      <div class="footer-brand reveal">
+        GERRY<span>.</span>AI
+        <p class="footer-tagline" data-i18n="footer_tagline">Tech Lead &amp; Fullstack Engineer — Jakarta, Indonesia. Building enterprise platforms, internal dashboards, and production systems from architecture to release.</p>
+        <a class="btn btn-dark reveal" style="margin-top:var(--space-4)" href="New CV juni 2026.pdf" target="_blank" rel="noopener">
+          <span data-i18n="cv">Download CV</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m8 14 4 4 4-4"/></svg>
+        </a>
       </div>
-      <div class="footer-contact">
+      <div class="footer-contact reveal">
         <p><strong data-i18n="f_email">Email</strong><br><a href="mailto:gerryajie@gmail.com">gerryajie@gmail.com</a></p>
         <p><strong data-i18n="f_wa">WhatsApp</strong><br><a href="https://wa.me/6285117751686" target="_blank" rel="noopener">+62 851 1775 1686</a></p>
-        <p><strong data-i18n="f_li">LinkedIn</strong> <a href="https://linkedin.com/in/gerryajie" target="_blank" rel="noopener">linkedin.com/in/gerryajie</a></p>
-        <p><strong data-i18n="f_gl">GitLab</strong> <a href="https://gitlab.com/gerryajie" target="_blank" rel="noopener">gitlab.com/gerryajie</a></p>
+        <p><strong data-i18n="f_li">LinkedIn</strong><br><a href="https://linkedin.com/in/gerryajie" target="_blank" rel="noopener">linkedin.com/in/gerryajie</a></p>
+        <p><strong data-i18n="f_gl">GitLab</strong><br><a href="https://gitlab.com/gerryajie" target="_blank" rel="noopener">gitlab.com/gerryajie</a></p>
       </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-credit" data-i18n="footer_credit">© <span data-footer-year>2026</span> Gerry Ajie Pratama — Crafted with React, Node.js, and a heavy dose of curiosity.</p>
+      <p class="footer-location" data-i18n="f_loc">Jakarta, Indonesia</p>
     </div>
   </div>
 </footer>
@@ -1973,21 +2077,21 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       sub: 'I help teams turn messy workflows into reliable web systems using React, Node.js, Python, PostgreSQL, Oracle, and automation pipelines.',
       tag1: 'Enterprise systems', tag2: 'Data-heavy workflows', tag3: 'Team leadership',
       stat1: 'Years engineering', stat2: 'Telkom platforms', stat3: 'Feature enhancements',
-      lbl_about: 'About', title_about: 'What I do',
+      lbl_about: 'About', title_about: 'What I Do',
       about1_h: 'Enterprise Delivery',
       about1_p1: 'Lead technical development of the SCMT application at Telkomsigma. Delivered multiple Telkom Group platforms including PRM MyTensPartner, MyTens Partnership, Supplier Management, and DigiReview.',
       about1_p2: 'Focus on turning messy business workflows into reliable, maintainable web systems that internal teams can depend on day to day.',
-      lbl_services: 'Services', title_services: 'What I build',
+      lbl_services: 'Services', title_services: 'What I Build',
       svc1_h: 'API &amp; Microservices', svc1_p: 'Design and ship RESTful APIs and modular microservices with clean contracts, observability, and CI/CD pipelines. Built for scale and team hand-off.',
       svc2_h: 'Dashboard &amp; Internal Tools', svc2_p: 'Full-stack dashboards and internal tools that ops, sales, and support teams actually use. React front-ends, Node.js back-ends, real-time data.',
       svc3_h: 'ETL &amp; Database Migration', svc3_p: 'Pipeline design for data-heavy workflows. PostgreSQL, Oracle, and legacy schema migrations with zero-downtime cutover strategies.',
       svc4_h: 'Legacy System Refactor', svc4_p: 'Take monolithic legacy apps and split them into maintainable modules without breaking production. Incremental, safe, reversible.',
-      lbl_projects: 'Projects', title_projects: 'Selected work',
+      lbl_projects: 'Projects', title_projects: 'Selected Work',
       proj1_type: 'Enterprise', proj1_h: 'SCMT — Supply Chain Management Tool',
       proj1_p: "Lead engineer for Telkomsigma's internal supply chain platform. Built on React + Node.js with PostgreSQL and Oracle back-ends. Handles supplier onboarding, order tracking, and procurement dashboards used across Telkom Group operations.",
       proj2_type: 'Platform', proj2_h: 'PRM MyTensPartner &amp; MyTens Partnership',
       proj2_p: 'Telkom Group partner management platform. Built partner onboarding, approval workflows, and reporting dashboards. Handled migration from legacy Oracle stored procedures to modern service architecture.',
-      lbl_career: 'Experience', title_career: 'Career journey',
+      lbl_career: 'Experience', title_career: 'Career Journey',
       cr1_period: 'Jan 2025 - Present', cr1_role: 'Tech Lead - SCMT Application',
       cr1_desc: 'Leading SCMT technical development across React, Node.js, Python, Apache Airflow, Oracle, and PostgreSQL.',
       cr2_period: 'Oct 2022 - Dec 2024', cr2_role: 'Software Engineer - PRM &amp; Digital Platforms',
@@ -2002,10 +2106,15 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       cr6_desc: 'Handled micro lending surveys up to IDR 2 billion, analysis reports, discount approvals, and rescheduling.',
       cr7_period: 'Jun 2009 - May 2014', cr7_role: 'Credit Management Officer',
       cr7_desc: 'Managed delinquent accounts, regional performance reporting, and cross-group collection coordination.',
-      lbl_contact: 'Contact', title_contact: "Let's talk",
+      lbl_contact: 'Contact', title_contact: 'Let\'s Talk',
       c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gl: 'GitLab',
       f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gl: 'GitLab',
       f_loc: 'Jakarta, Indonesia',
+      footer_tagline: 'Tech Lead &amp; Fullstack Engineer — Jakarta, Indonesia. Building enterprise platforms, internal dashboards, and production systems from architecture to release.',
+      intro_about: 'The short version: I build the systems that keep large organizations running, and I stay close to the details that make them reliable.',
+      intro_services: 'From APIs and dashboards to migrations and legacy refactors — practical, production-grade engineering for complex internal workflows.',
+      intro_projects: 'A few representative platforms I have shaped from architecture to release.',
+      intro_career: 'Two decades of engineering, operations, and credit management — the last 15 focused on software delivery at scale.',
       theme_label: 'Dark mode',
       cv: 'Download CV',
       get_in_touch: 'Get in Touch',
@@ -2049,6 +2158,11 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gl: 'GitLab',
       f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gl: 'GitLab',
       f_loc: 'Jakarta, Indonesia',
+      footer_tagline: 'Tech Lead &amp; Fullstack Engineer — Jakarta, Indonesia. Membangun platform enterprise, dashboard internal, dan sistem produksi dari arsitektur hingga rilis.',
+      intro_about: 'Versi singkat: saya membangun sistem yang menjaga organisasi besar tetap berjalan, dan tetap dekat dengan detail yang membuatnya andal.',
+      intro_services: 'Dari API, dashboard, migrasi, hingga refactor legacy — rekayasa praktis untuk workflow internal yang kompleks.',
+      intro_projects: 'Beberapa platform representatif yang saya bentuk dari arsitektur hingga rilis.',
+      intro_career: 'Dua dekade pengalaman rekayasa, operasional, dan manajemen kredit — 15 tahun terakhir fokus pada pengiriman software berskala besar.',
       theme_label: 'Mode gelap',
       cv: 'Unduh CV',
       get_in_touch: 'Ajak Kolaborasi',
@@ -2075,6 +2189,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
   var bl = navigator.language.slice(0, 2);
   if (bl === 'id') setLang('id');
   else setLang('en');
+
+  document.querySelectorAll('[data-footer-year]').forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
 })();
 </script>
 
