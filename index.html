@@ -1713,7 +1713,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <!-- ── HERO ──────────────────────────────────────────── -->
 <section class="hero" aria-label="Hero">
   <div class="hero-sticker">
-    <a href="mailto:gerryajie@gmail.com">Hire Me</a>
+    <a href="mailto:gerryajie@gmail.com" data-i18n="hire_me">Hire Me</a>
   </div>
   <div class="container">
     <div class="hero-grid">
@@ -2029,7 +2029,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
     <span class="section-label reveal" data-i18n="lbl_contact">Contact</span>
     <h2 id="contact-heading" class="section-title reveal" data-i18n="title_contact">Let's Talk</h2>
     <div class="section-rule reveal"></div>
-    <p class="section-intro reveal">If you want to build something durable, I’m available for technical leadership, architecture reviews, or hands-on delivery.</p>
+    <p class="section-intro reveal" data-i18n="intro_contact">If you want to build something durable, I’m available for technical leadership, architecture reviews, or hands-on delivery.</p>
 
     <div class="contact-grid">
       <a href="mailto:gerryajie@gmail.com" class="contact-item reveal">
@@ -2080,11 +2080,11 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <section class="final-cta" aria-label="Call to action">
   <div class="container final-cta-inner">
     <div>
-      <span class="section-label">NEXT BUILD</span>
-      <h2>Have a complex system to make reliable?</h2>
-      <p>Let’s turn the hard parts into a clear, maintainable path forward.</p>
+      <span class="section-label" data-i18n="cta_label">NEXT BUILD</span>
+      <h2 data-i18n="cta_title">Have a complex system to make reliable?</h2>
+      <p data-i18n="cta_sub">Let’s turn the hard parts into a clear, maintainable path forward.</p>
     </div>
-    <a href="#contact" class="btn btn-accent">Start a conversation <span aria-hidden="true">↗</span></a>
+    <a href="#contact" class="btn btn-accent"><span data-i18n="cta_btn">Start a conversation</span> <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -2107,7 +2107,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-credit" data-i18n="footer_credit">© <span data-footer-year>2026</span> Gerry Ajie Pratama — Crafted with React, Node.js, and a heavy dose of curiosity.</p>
+      <p class="footer-credit" data-i18n="footer_credit">© <span data-footer-year>2026</span> Gerry Ajie Pratama — Dibuat dengan React, Node.js, dan rasa penasaran yang tinggi.</p>
       <p class="footer-location" data-i18n="f_loc">Jakarta, Indonesia</p>
     </div>
   </div>
@@ -2187,9 +2187,15 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       intro_services: 'From APIs and dashboards to migrations and legacy refactors — practical, production-grade engineering for complex internal workflows.',
       intro_projects: 'A few representative platforms I have shaped from architecture to release.',
       intro_career: 'Two decades of engineering, operations, and credit management — the last 15 focused on software delivery at scale.',
-      theme_label: 'Dark mode',
+      theme_label: 'Dark',
       cv: 'Download CV',
       get_in_touch: 'Get in Touch',
+      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Crafted with React, Node.js, and a heavy dose of curiosity.',
+      cta_label: 'NEXT BUILD', cta_title: 'Have a complex system to make reliable?',
+      cta_sub: 'Let’s turn the hard parts into a clear, maintainable path forward.',
+      cta_btn: 'Start a conversation',
+      hire_me: 'Hire Me',
+      intro_contact: 'If you want to build something durable, I’m available for technical leadership, architecture reviews, or hands-on delivery.',
     },
     id: {
       role: 'Tech Lead &amp; Fullstack Engineer',
@@ -2238,6 +2244,12 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       theme_label: 'Mode gelap',
       cv: 'Unduh CV',
       get_in_touch: 'Ajak Kolaborasi',
+      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Dibuat dengan React, Node.js, dan rasa penasaran yang tinggi.',
+      cta_label: 'PROYEK BERIKUTNYA', cta_title: 'Punya sistem kompleks yang perlu dibuat andal?',
+      cta_sub: 'Ubah bagian yang rumit menjadi jalur yang jelas dan mudah dirawat.',
+      cta_btn: 'Mulai percakapan',
+      hire_me: 'Rekrut Saya',
+      intro_contact: 'Kalau mau bangun sesuatu yang tahan lama, saya siap untuk kepemimpinan teknis, review arsitektur, atau pengerjaan langsung.',
     }
   };
 
@@ -2252,6 +2264,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       var dict = DICT[lang];
       if (dict && dict[key] !== undefined) el.innerHTML = dict[key];
     });
+    var themeLabel = document.querySelector('.theme-label');
+    if (lang === 'id' && themeLabel && document.documentElement.getAttribute('data-theme') === 'dark') {
+      themeLabel.textContent = 'Mode terang';
+    }
   }
 
   document.querySelectorAll('[data-lang]').forEach(function (btn) {
@@ -2285,7 +2301,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
     }
     if (toggle) {
       toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+      if (label && theme === 'dark' && window.__currentLang === 'id') {
+        label.textContent = 'Mode terang';
+      }
     }
   }
 
