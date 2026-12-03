@@ -372,6 +372,7 @@ section {
   padding: var(--space-9) 0 var(--space-7);
   position: relative;
   overflow: hidden;
+  --hero-y: 0;
 }
 
 .hero::before {
@@ -399,6 +400,8 @@ section {
   z-index: -1;
   animation: hero-pulse 8s ease-in-out infinite;
   pointer-events: none;
+  translate: 0 calc(var(--hero-y) * -0.18px);
+  will-change: translate;
 }
 
 @keyframes hero-pulse {
@@ -841,6 +844,20 @@ section {
   transform: rotate(-1deg) translateY(-4px);
 }
 
+#projects {
+  --proj: 0;
+}
+
+#projects .project-card:nth-child(odd) {
+  translate: 0 calc(var(--proj) * -48px);
+  will-change: translate;
+}
+
+#projects .project-card:nth-child(even) {
+  translate: 0 calc(var(--proj) * 48px);
+  will-change: translate;
+}
+
 .project-visual {
   height: 160px;
   background: var(--ink);
@@ -918,6 +935,8 @@ section {
   opacity: 0;
   transform: translateY(18px) scale(.985);
   animation: photo-in .85s .28s cubic-bezier(.16,1,.3,1) forwards;
+  translate: 0 calc(var(--hero-y) * -0.24px);
+  will-change: translate;
 }
 
 .hero-photo img {
@@ -1588,6 +1607,10 @@ html[data-theme="dark"] .footer-bottom {
     animation: none !important;
   }
   .hero::after,
+  .hero-photo {
+    translate: none !important;
+  }
+  .hero::after,
   .section-rule::after {
     animation: none !important;
   }
@@ -1600,6 +1623,10 @@ html[data-theme="dark"] .footer-bottom {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  #projects .project-card:nth-child(odd),
+  #projects .project-card:nth-child(even) {
+    translate: none;
   }
 }
 
@@ -2298,7 +2325,48 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 </script>
 
 <script>
-/* ── Career Parallax ────────────────────────────────── */
+/* ── Hero & Projects Parallax ───────────────────────── */
+(function () {
+  var hero = document.querySelector('.hero');
+  var projects = document.getElementById('projects');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = window.matchMedia('(min-width: 769px)').matches;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+
+    if (reduced || !wide) {
+      if (projects) projects.style.setProperty('--proj', '0');
+      return;
+    }
+
+    var scrollY = window.scrollY;
+
+    if (hero) {
+      hero.style.setProperty('--hero-y', String(Math.min(scrollY, 420)));
+    }
+
+    if (projects) {
+      var rect = projects.getBoundingClientRect();
+      var viewH = window.innerHeight || 1;
+      var progress = (viewH - rect.top) / (viewH + rect.height);
+      progress = Math.max(0, Math.min(1, progress));
+      projects.style.setProperty('--proj', (progress - 0.5).toFixed(3));
+    }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update, { passive: true });
+
+  update();
+})();
 (function () {
   var section = document.getElementById('career');
   if (!section) return;
