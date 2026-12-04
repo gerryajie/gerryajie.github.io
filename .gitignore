@@ -2,3 +2,5 @@ node_modules/
 dist/
 .vite/
 .env.local
+.vercel
+.env*
