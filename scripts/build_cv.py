@@ -18,7 +18,7 @@ story = [
     Paragraph("Software Developer | Fullstack Engineer", body),
     Paragraph(
         "Tangerang, Banten, Indonesia | +62 85117751686 | gerryajie@gmail.com | "
-        "linkedin.com/in/gerryajie | gitlab.com/gerryajie",
+        "gerryajie.id | linkedin.com/in/gerryajie | gitlab.com/gerryajie",
         body,
     ),
 ]
