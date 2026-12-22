@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300E5FF' stroke='%230A0A0A' stroke-width='4'/%3E%3Cpath d='M22 18h16c4 0 7 1 9 3.5s3 5.5 3 9-1.5 7-4 9.5-6 3.5-10 3.5H22V18Zm5 7v18h9c3 0 5-.8 6.5-2.5s2-3.8 2-6.5-.7-5-2-6.5-3.5-2.5-6.5-2.5H27Z' fill='%230A0A0A'/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2300E5FF' stroke='%230A0A0A' stroke-width='10'/%3E%3Cpath d='M65 54h42c10 0 18 3 24 9s9 14 9 24-3.5 19-10 25-16 9-26 9H65V54Zm13 18v42h25c8 0 14-2 18-6s6-10 6-18-2-14-6-18-10-6-18-6H78Z' fill='%230A0A0A'/%3E%3C/svg%3E">
 <meta name="description" content="Gerry Ajie Pratama — Tech Lead & Fullstack Engineer. I turn complex business workflows into systems teams can trust.">
+<link rel="canonical" href="https://gerryajie.id/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gerryajie.id/">
+<meta property="og:title" content="Gerry Ajie Pratama — Tech Lead &amp; Fullstack Engineer">
+<meta property="og:description" content="I turn complex business workflows into systems teams can trust. Enterprise platforms, APIs, data pipelines, and dashboards.">
+<meta property="og:image" content="https://gerryajie.id/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gerry Ajie Pratama — Tech Lead &amp; Fullstack Engineer">
+<meta name="twitter:description" content="I turn complex business workflows into systems teams can trust.">
+<meta name="twitter:image" content="https://gerryajie.id/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1672,6 +1684,24 @@ html[data-theme="dark"] .footer-bottom {
   align-items: center;
 }
 
+.hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.hero-aside .stats { margin-top: 0; }
+
+@media (min-width: 1024px) {
+  .hero-aside {
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+  }
+  .hero-aside .hero-photo { aspect-ratio: 4 / 5; }
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -1788,7 +1818,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 <!-- ── HERO ──────────────────────────────────────────── -->
 <section class="hero" aria-label="Hero">
   <div class="hero-sticker">
-    <a href="mailto:gerryajie@gmail.com" data-i18n="hire_me">Hire Me</a>
+    <a href="#contact" data-i18n="hire_me">Hire Me</a>
   </div>
   <div class="container">
     <div class="hero-grid">
@@ -1816,6 +1846,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </div>
 
+      <div class="hero-aside">
       <div class="hero-controls">
         <div class="lang-toggle reveal" role="group" aria-label="Language">
           <button type="button" class="active" data-lang="en">EN</button>
@@ -1832,7 +1863,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       </div>
 
       <div class="hero-photo reveal">
-        <img src="img/img-2.jpg" alt="Gerry Ajie Pratama" loading="lazy">
+        <img src="img/img-2.jpg" alt="Gerry Ajie Pratama" width="600" height="800" fetchpriority="high">
       </div>
 
       <div class="stats reveal" aria-label="Career stats">
@@ -1845,9 +1876,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
           <div class="stat-label" data-i18n="stat2">Telkom platforms</div>
         </div>
         <div class="stat">
-          <div class="stat-num">10+</div>
-          <div class="stat-label" data-i18n="stat3">Feature enhancements</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label" data-i18n="stat3">Years in banking &amp; ops</div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -2027,6 +2059,71 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
           </div>
         </div>
       </article>
+
+      <!-- Supplier Management -->
+      <article class="project-card reveal">
+        <div class="project-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="160" fill="#0A0A0A"/>
+            <!-- approval flow -->
+            <rect x="20" y="55" width="70" height="50" fill="#FFD166" rx="4"/>
+            <rect x="120" y="55" width="70" height="50" fill="#1a1a1a" stroke="#FFFDF5" stroke-width="2" rx="4"/>
+            <rect x="220" y="55" width="70" height="50" fill="#1a1a1a" stroke="#FFFDF5" stroke-width="2" rx="4"/>
+            <circle cx="345" cy="80" r="28" fill="#00E5FF"/>
+            <polyline points="332,80 342,90 360,70" stroke="#0A0A0A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="90" y1="80" x2="120" y2="80" stroke="#FFFDF5" stroke-width="3"/>
+            <line x1="190" y1="80" x2="220" y2="80" stroke="#FFFDF5" stroke-width="3"/>
+            <line x1="290" y1="80" x2="317" y2="80" stroke="#FFFDF5" stroke-width="3"/>
+            <text x="55" y="84" text-anchor="middle" fill="#0A0A0A" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">VENDOR</text>
+            <text x="155" y="84" text-anchor="middle" fill="#FFFDF5" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">REVIEW</text>
+            <text x="255" y="84" text-anchor="middle" fill="#FFFDF5" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700">APPROVE</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type" data-i18n="proj3_type">Workflow</span>
+          <h3 data-i18n="proj3_h">Supplier Management System</h3>
+          <p data-i18n="proj3_p">Vendor and procurement requests were scattered across business units and approval paths. Built centralized vendor data handling and procurement approval workflow integration, giving teams one clear view of supplier information and approval status.</p>
+          <div class="project-tags">
+            <span>Java</span>
+            <span>Oracle</span>
+            <span>Approval Flow</span>
+            <span>OKD</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- DigiReview -->
+      <article class="project-card reveal">
+        <div class="project-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="160" fill="#0A0A0A"/>
+            <!-- stacked documents -->
+            <rect x="140" y="30" width="90" height="110" fill="#4A4A4A" rx="4" transform="rotate(-8 185 85)"/>
+            <rect x="155" y="22" width="90" height="110" fill="#FFFDF5" rx="4"/>
+            <rect x="168" y="40" width="64" height="7" fill="#0A0A0A" rx="2"/>
+            <rect x="168" y="56" width="52" height="6" fill="#999" rx="2"/>
+            <rect x="168" y="68" width="58" height="6" fill="#999" rx="2"/>
+            <rect x="168" y="80" width="44" height="6" fill="#999" rx="2"/>
+            <rect x="225" y="95" width="52" height="24" fill="#FF4D6D" rx="3" transform="rotate(-10 251 107)"/>
+            <text x="251" y="111" text-anchor="middle" fill="#FFFDF5" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" transform="rotate(-10 251 107)">OK</text>
+            <circle cx="60" cy="80" r="14" fill="#00E5FF"/>
+            <circle cx="340" cy="80" r="14" fill="#FFD166"/>
+            <line x1="74" y1="80" x2="145" y2="80" stroke="#FFFDF5" stroke-width="3" stroke-dasharray="6 6"/>
+            <line x1="255" y1="80" x2="326" y2="80" stroke="#FFFDF5" stroke-width="3" stroke-dasharray="6 6"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-type" data-i18n="proj4_type">Digital Approval</span>
+          <h3 data-i18n="proj4_h">DigiReview</h3>
+          <p data-i18n="proj4_p">Internal teams needed a faster way to review and approve business documents. Built digital document review workflows and integrations for internal business units, moving manual back-and-forth into a structured digital flow.</p>
+          <div class="project-tags">
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>Document Flow</span>
+            <span>Internal API</span>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -2047,7 +2144,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
     <span class="section-label reveal" data-i18n="lbl_career">Experience</span>
     <h2 id="career-heading" class="section-title reveal" data-i18n="title_career">Career Journey</h2>
     <div class="section-rule reveal"></div>
-    <p class="section-intro reveal" data-i18n="intro_career">Two decades of engineering, operations, and credit management — the last 15 focused on software delivery at scale.</p>
+    <p class="section-intro reveal" data-i18n="intro_career">5+ years in software engineering, built on 12 years in banking and operations — so I understand the business side, not just the code.</p>
 
     <div class="timeline">
       <div class="timeline-item reveal">
@@ -2150,13 +2247,13 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         </div>
       </a>
 
-      <a href="https://gitlab.com/gerryajie" target="_blank" rel="noopener" class="contact-item reveal">
+      <a href="https://github.com/gerryajie" target="_blank" rel="noopener" class="contact-item reveal">
         <div class="contact-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A0A0A"><path d="M12.001 12.688l-5.923 9.644c-.33.52.02.94.59.68l10.35-4.24c.57-.24.55-.58.06-.82L12.001 12.69zm0 0l-5.923-9.64c-.33-.52.02-.94.59-.68L10.02 6.65c.57.24.55.58.06.82l-2.67 4.038zm0 0l5.923-9.64c.33-.52-.02-.94-.59-.68L13.98 6.65c-.57.24-.55.58-.06.82l2.67 4.038z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A0A0A"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>
         </div>
         <div>
-          <span class="contact-label" data-i18n="c_gl">GitLab</span>
-          <span class="contact-value">gitlab.com/gerryajie</span>
+          <span class="contact-label" data-i18n="c_gh">GitHub</span>
+          <span class="contact-value">github.com/gerryajie</span>
         </div>
       </a>
     </div>
@@ -2191,18 +2288,18 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
         <p><strong data-i18n="f_email">Email</strong><br><a href="mailto:gerryajie@gmail.com">gerryajie@gmail.com</a></p>
         <p><strong data-i18n="f_wa">WhatsApp</strong><br><a href="https://wa.me/6285117751686" target="_blank" rel="noopener">+62 851 1775 1686</a></p>
         <p><strong data-i18n="f_li">LinkedIn</strong><br><a href="https://linkedin.com/in/gerryajie" target="_blank" rel="noopener">linkedin.com/in/gerryajie</a></p>
-        <p><strong data-i18n="f_gl">GitLab</strong><br><a href="https://gitlab.com/gerryajie" target="_blank" rel="noopener">gitlab.com/gerryajie</a></p>
+        <p><strong data-i18n="f_gh">GitHub</strong><br><a href="https://github.com/gerryajie" target="_blank" rel="noopener">github.com/gerryajie</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-credit" data-i18n="footer_credit">© <span data-footer-year>2026</span> Gerry Ajie Pratama — Dibuat dengan React, Node.js, dan rasa penasaran yang tinggi.</p>
+      <p class="footer-credit" data-i18n="footer_credit">© <span data-footer-year>2026</span> Gerry Ajie Pratama — Hand-built with HTML, CSS, and a heavy dose of curiosity.</p>
       <p class="footer-location" data-i18n="f_loc">Tangerang, Indonesia</p>
     </div>
   </div>
 </footer>
 
 <!-- ── Floating WhatsApp button ──────────────────────── -->
-<a class="wa-fab" href="https://wa.me/6285117751686?text=Hi%20Gerry%2C%20saya%20baru%20tengok%20portfolio%20lu%20di%20gerryajie.id" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
+<a class="wa-fab" href="https://wa.me/6285117751686?text=Hi%20Gerry%2C%20I%20just%20saw%20your%20portfolio%20at%20gerryajie.id%20and%20would%20like%20to%20talk." target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <path d="M16 .8C7.4.8.8 7.4.8 16c0 2.7.7 5.4 2 7.7L.9 31.1l7.6-2c2.3 1.3 4.9 2 7.5 2 8.6 0 15.6-7 15.6-15.6S24.6.8 16 .8zm9 22.5c-.4 1.1-1.9 2-3 2.1-.9.1-1.9.3-6.2-1.9-5.4-2.7-8.6-8-8.8-8.3-.2-.3-1.9-2.5-1.9-4.8s1.2-3.4 1.7-3.9c.5-.5 1-.6 1.4-.6h1c.3 0 .8 0 1.2.9l1.6 3.9c.1.3.2.6 0 1l-.5.8-.7.7c-.3.3-.6.5-.3 1 .3.5 1.3 2 2.8 3.2 2 1.6 3.6 2.1 4.1 2.3.5.2.8.2 1.1-.1l1.6-1.9c.4-.5.8-.4 1.2-.2l3.9 1.8c.5.2.9.4 1 .6.2.1.5.6.2 1.6z"/>
   </svg>
@@ -2244,7 +2341,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       oneliner: 'I turn complex business workflows into systems teams can trust.',
       sub: 'I design and ship reliable web platforms — from API architecture and data pipelines to dashboards used in daily operations.',
       tag1: 'Enterprise systems', tag2: 'Data-heavy workflows', tag3: 'Team leadership',
-      stat1: 'Years engineering', stat2: 'Telkom platforms', stat3: 'Feature enhancements',
+      stat1: 'Years engineering', stat2: 'Telkom platforms', stat3: 'Years in banking &amp; ops',
       lbl_about: 'About', title_about: 'What I Do',
       about4_h: 'AI in Engineering',
       about4_p: 'AI has changed how programmers and developers work: tools now speed up coding, debugging, code review, and even system design. The advantage goes to engineers who adapt quickly — using AI to work faster and smarter, without losing the craft of clean architecture, solid testing, and production discipline.',
@@ -2266,6 +2363,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       proj1_p: "Lead engineer for Telkomsigma's internal supply chain platform. Built on React + Node.js with PostgreSQL and Oracle back-ends. Handles supplier onboarding, order tracking, and procurement dashboards used across Telkom Group operations.",
       proj2_type: 'Platform', proj2_h: 'PRM MyTensPartner &amp; MyTens Partnership',
       proj2_p: 'Telkom Group partner management platform. Built partner onboarding, approval workflows, and reporting dashboards. Handled migration from legacy Oracle stored procedures to modern service architecture.',
+      proj3_type: 'Workflow', proj3_h: 'Supplier Management System',
+      proj3_p: 'Vendor and procurement requests were scattered across business units and approval paths. Built centralized vendor data handling and procurement approval workflow integration, giving teams one clear view of supplier information and approval status.',
+      proj4_type: 'Digital Approval', proj4_h: 'DigiReview',
+      proj4_p: 'Internal teams needed a faster way to review and approve business documents. Built digital document review workflows and integrations for internal business units, moving manual back-and-forth into a structured digital flow.',
       lbl_career: 'Experience', title_career: 'Career Journey',
       cr1_period: 'Jan 2025 - Present', cr1_role: 'Tech Lead - SCMT Application',
       cr1_desc: 'Leading SCMT technical development across React, Node.js, Python, Apache Airflow, Oracle, and PostgreSQL.',
@@ -2282,18 +2383,18 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       cr7_period: 'Jun 2009 - May 2014', cr7_role: 'Credit Management Officer',
       cr7_desc: 'Managed delinquent accounts, regional performance reporting, and cross-group collection coordination.',
       lbl_contact: 'Contact', title_contact: 'Let\'s Talk',
-      c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gl: 'GitLab',
-      f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gl: 'GitLab',
+      c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gh: 'GitHub',
+      f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gh: 'GitHub',
       f_loc: 'Tangerang, Indonesia',
       footer_tagline: 'Tech Lead &amp; Fullstack Engineer — Tangerang, Indonesia. Building enterprise platforms, internal dashboards, and production systems from architecture to release.',
       intro_about: 'The short version: I build the systems that keep large organizations running, and I stay close to the details that make them reliable.',
       intro_services: 'From APIs and dashboards to migrations and legacy refactors — practical, production-grade engineering for complex internal workflows.',
       intro_projects: 'A few representative platforms I have shaped from architecture to release.',
-      intro_career: 'Two decades of engineering, operations, and credit management — the last 15 focused on software delivery at scale.',
+      intro_career: '5+ years in software engineering, built on 12 years in banking and operations — so I understand the business side, not just the code.',
       theme_label: 'Dark',
       cv: 'Download CV',
       get_in_touch: 'Get in Touch',
-      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Crafted with React, Node.js, and a heavy dose of curiosity.',
+      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Hand-built with HTML, CSS, and a heavy dose of curiosity.',
       cta_label: 'NEXT BUILD', cta_title: 'Have a complex system to make reliable?',
       cta_sub: 'Let’s turn the hard parts into a clear, maintainable path forward.',
       cta_btn: 'Start a conversation',
@@ -2306,7 +2407,7 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       oneliner: 'Mengubah kompleksitas menjadi sistem yang stabil, cepat, dan siap produksi.',
       sub: 'Membantu tim transformasi digital mengubah alur kerja yang rumit menjadi platform web yang andal — dari arsitektur backend hingga dashboard real-time yang dipakai ribuan user di Grup Telkom.',
       tag1: 'Sistem Enterprise', tag2: 'Workflow Data-Intensive', tag3: 'Leadership Teknis',
-      stat1: 'Tahun Pengalaman', stat2: 'Platform Telkom', stat3: 'Fitur Diterbitkan',
+      stat1: 'Tahun Pengalaman', stat2: 'Platform Telkom', stat3: 'Tahun di perbankan &amp; ops',
       lbl_about: 'Tentang Saya', title_about: 'Fokus Saya',
       about4_h: 'AI di Bidang Rekayasa',
       about4_p: 'AI mengubah cara programmer dan developer bekerja: tooling kini mempercepat coding, debugging, code review, hingga desain sistem. Keunggulan ada di tangan engineer yang cepat beradaptasi — memanfaatkan AI untuk bekerja lebih cepat dan efisien, tanpa kehilangan keahlian arsitektur bersih, pengujian yang solid, dan disiplin produksi.',
@@ -2328,6 +2429,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       proj1_p: 'Sebagai lead engineer, merancang dan memimpin pembangunan platform rantai pasok internal Telkomsigma dengan React + Node.js, backend PostgreSQL &amp; Oracle. Mengelola onboarding supplier, pelacakan order, dan dashboard pengadaan untuk seluruh operasi Grup Telkom.',
       proj2_type: 'Platform', proj2_h: 'PRM MyTensPartner &amp; MyTens Partnership',
       proj2_p: 'Platform manajemen mitra untuk Grup Telkom. Membangun onboarding mitra, alur kerja persetujuan, dan dashboard pelaporan. Mengonversi stored procedure Oracle legacy ke arsitektur layanan modern — tanpa downtime produksi.',
+      proj3_type: 'Workflow', proj3_h: 'Supplier Management System',
+      proj3_p: 'Data vendor dan permintaan pengadaan tersebar di banyak unit bisnis dan jalur persetujuan. Membangun pengelolaan data vendor terpusat dan integrasi alur persetujuan pengadaan, sehingga tim punya satu tampilan jelas untuk informasi supplier dan status approval.',
+      proj4_type: 'Persetujuan Digital', proj4_h: 'DigiReview',
+      proj4_p: 'Tim internal butuh cara lebih cepat untuk me-review dan menyetujui dokumen bisnis. Membangun alur review dokumen digital dan integrasinya untuk unit bisnis internal, memindahkan koordinasi manual ke alur digital yang terstruktur.',
       lbl_career: 'Riwayat Karier', title_career: 'Perjalanan Profesional',
       cr1_period: 'Jan 2025 — Sekarang', cr1_role: 'Tech Lead — Aplikasi SCMT',
       cr1_desc: 'Memimpin pengembangan teknis SCMT dengan React, Node.js, Python, Apache Airflow, Oracle, dan PostgreSQL.',
@@ -2344,18 +2449,18 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       cr7_period: 'Jun 2009 — Mei 2014', cr7_role: 'Credit Management Officer',
       cr7_desc: 'Mengelola portofolio tunggakan, pelaporan kinerja regional, dan koordinasi penagihan lintas divisi.',
       lbl_contact: 'Hubungi Saya', title_contact: 'Mari Bermitra',
-      c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gl: 'GitLab',
-      f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gl: 'GitLab',
+      c_email: 'Email', c_wa: 'WhatsApp', c_li: 'LinkedIn', c_gh: 'GitHub',
+      f_email: 'Email', f_wa: 'WhatsApp', f_li: 'LinkedIn', f_gh: 'GitHub',
       f_loc: 'Tangerang, Indonesia',
       footer_tagline: 'Tech Lead &amp; Fullstack Engineer — Tangerang, Indonesia. Membangun platform enterprise, dashboard internal, dan sistem produksi dari arsitektur hingga rilis.',
       intro_about: 'Versi singkat: saya membangun sistem yang menjaga organisasi besar tetap berjalan, dan tetap dekat dengan detail yang membuatnya andal.',
       intro_services: 'Dari API, dashboard, migrasi, hingga refactor legacy — rekayasa praktis untuk workflow internal yang kompleks.',
       intro_projects: 'Beberapa platform representatif yang saya bentuk dari arsitektur hingga rilis.',
-      intro_career: 'Dua dekade pengalaman rekayasa, operasional, dan manajemen kredit — 15 tahun terakhir fokus pada pengiriman software berskala besar.',
+      intro_career: '5+ tahun di software engineering, dibangun di atas 12 tahun pengalaman perbankan dan operasional — jadi saya paham sisi bisnisnya, bukan cuma kodenya.',
       theme_label: 'Mode gelap',
       cv: 'Unduh CV',
       get_in_touch: 'Ajak Kolaborasi',
-      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Dibuat dengan React, Node.js, dan rasa penasaran yang tinggi.',
+      footer_credit: '© <span data-footer-year>2026</span> Gerry Ajie Pratama — Dibuat dengan HTML, CSS, dan rasa penasaran yang tinggi.',
       cta_label: 'PROYEK BERIKUTNYA', cta_title: 'Punya sistem kompleks yang perlu dibuat andal?',
       cta_sub: 'Ubah bagian yang rumit menjadi jalur yang jelas dan mudah dirawat.',
       cta_btn: 'Mulai percakapan',
@@ -2376,6 +2481,10 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
       var dict = DICT[lang];
       if (dict && dict[key] !== undefined) el.innerHTML = dict[key];
     });
+    var waFab = document.querySelector('.wa-fab');
+    if (waFab) waFab.href = 'https://wa.me/6285117751686?text=' + encodeURIComponent(lang === 'id'
+      ? 'Halo Gerry, saya baru lihat portfolio Anda di gerryajie.id dan ingin berdiskusi.'
+      : 'Hi Gerry, I just saw your portfolio at gerryajie.id and would like to talk.');
     var themeLabel = document.querySelector('.theme-label');
     if (lang === 'id' && themeLabel && document.documentElement.getAttribute('data-theme') === 'dark') {
       themeLabel.textContent = 'Mode terang';
